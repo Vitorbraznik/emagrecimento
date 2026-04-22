@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emagreça com Saúde — Sua Nova Jornada</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --verde-escuro: #1a3a2a;
+      --verde-medio: #2d6a4f;
+      --verde-vivo: #52b788;
+      --lima: #95d5b2;
+      --creme: #f8f4ec;
+      --areia: #e9dcc9;
+      --laranja: #e07a3b;
+      --texto: #1a1a1a;
+      --texto-claro: #555;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--creme);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(248,244,236,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--verde-escuro);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--verde-vivo); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--texto-claro);
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--verde-medio); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+      background: var(--verde-escuro);
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 80% 50%, rgba(82,183,136,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 50% at 10% 80%, rgba(224,122,59,0.12) 0%, transparent 60%);
+    }
+    .hero-text { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(82,183,136,0.2);
+      border: 1px solid rgba(82,183,136,0.4);
+      color: var(--lima);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.7s ease 0.1s both;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--lima);
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.8;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      animation: fadeUp 0.7s ease 0.2s both;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.7s ease 0.3s both;
+    }
+    .btn-primary {
+      background: var(--verde-vivo);
+      color: #fff;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(82,183,136,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(82,183,136,0.5); }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.8);
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 400;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    .hero-visual {
+      position: relative; z-index: 2;
+      display: flex; justify-content: center; align-items: center;
+      animation: fadeUp 0.9s ease 0.2s both;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 380px;
+      backdrop-filter: blur(10px);
+    }
+    .hero-card h3 {
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.7;
+    }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stat {
+      background: rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 1.2rem;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--lima);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 0.2rem;
+      display: block;
+    }
+    .tip-list { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .tip-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.9rem;
+    }
+    .tip-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--verde-vivo);
+      flex-shrink: 0;
+    }
+
+    /* ── SEÇÃO GENÉRICA ── */
+    section { padding: 6rem 4rem; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--verde-vivo);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--verde-escuro);
+      margin-bottom: 1rem;
+    }
+    .section-title em { font-style: italic; color: var(--verde-vivo); }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--texto-claro);
+      line-height: 1.8;
+      max-width: 540px;
+      font-weight: 300;
+    }
+
+    /* ── POR QUÊ EMAGRECER ── */
+    .porque {
+      background: #fff;
+    }
+    .porque-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .beneficios { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+    .beneficio {
+      display: flex; gap: 1.25rem;
+      padding: 1.25rem;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .beneficio:hover {
+      background: var(--creme);
+      border-color: var(--areia);
+    }
+    .ben-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--verde-escuro);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .ben-text h4 { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.3rem; color: var(--verde-escuro); }
+    .ben-text p { font-size: 0.875rem; color: var(--texto-claro); line-height: 1.6; }
+
+    .porque-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .visual-card {
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 200px;
+    }
+    .vc-1 { background: var(--verde-escuro); grid-column: span 2; min-height: 160px; }
+    .vc-2 { background: var(--verde-vivo); }
+    .vc-3 { background: var(--laranja); }
+    .visual-card .vc-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.2);
+      line-height: 1;
+    }
+    .visual-card .vc-label {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.9);
+      font-weight: 500;
+      margin-top: 0.5rem;
+    }
+    .visual-card .vc-desc {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.65);
+      margin-top: 0.2rem;
+    }
+
+    /* ── DICAS ── */
+    .dicas {
+      background: var(--creme);
+      max-width: 100%;
+    }
+    .dicas-inner { max-width: 1200px; margin: 0 auto; }
+    .dicas-header { margin-bottom: 3.5rem; }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .dica-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid var(--areia);
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .dica-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--verde-vivo);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .dica-card:hover::before { transform: scaleX(1); }
+    .dica-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+    .dica-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--areia);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .dica-card h3 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--verde-escuro);
+      margin-bottom: 0.6rem;
+    }
+    .dica-card p {
+      font-size: 0.875rem;
+      color: var(--texto-claro);
+      line-height: 1.7;
+    }
+
+    /* ── ALIMENTAÇÃO ── */
+    .alimentacao {
+      background: var(--verde-escuro);
+      color: #fff;
+    }
+    .alim-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .alimentacao .section-title { color: #fff; }
+    .alimentacao .section-sub { color: rgba(255,255,255,0.6); }
+    .alim-groups { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .alim-group {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      align-items: center;
+    }
+    .alim-emoji { font-size: 1.8rem; }
+    .alim-info h4 { font-size: 0.9rem; font-weight: 500; color: #fff; margin-bottom: 0.25rem; }
+    .alim-info p { font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+    .prato-visual {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 2rem;
+    }
+    .prato-title {
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.8;
+    }
+    .prato-circle {
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      margin: 0 auto 2rem;
+      position: relative;
+      overflow: hidden;
+      background: conic-gradient(
+        var(--verde-vivo) 0deg 180deg,
+        #f4a261 180deg 270deg,
+        var(--lima) 270deg 360deg
+      );
+      display: flex; align-items: center; justify-content: center;
+    }
+    .prato-center {
+      width: 100px; height: 100px;
+      background: var(--verde-escuro);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+    }
+    .legenda { display: flex; flex-direction: column; gap: 0.75rem; }
+    .leg-item { display: flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; color: rgba(255,255,255,0.75); }
+    .leg-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+    /* ── EXERCÍCIOS ── */
+    .exercicios { background: #fff; }
+    .ex-inner { max-width: 1200px; margin: 0 auto; }
+    .ex-header { margin-bottom: 3.5rem; }
+    .ex-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .ex-card {
+      background: var(--creme);
+      border-radius: 20px;
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      border: 1px solid var(--areia);
+      transition: background 0.3s, transform 0.25s;
+      cursor: default;
+    }
+    .ex-card:hover {
+      background: var(--verde-escuro);
+      transform: translateY(-3px);
+    }
+    .ex-card:hover .ex-nome,
+    .ex-card:hover .ex-freq { color: rgba(255,255,255,0.9); }
+    .ex-card:hover .ex-calorias { color: var(--lima); }
+    .ex-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .ex-nome { font-size: 0.95rem; font-weight: 500; color: var(--verde-escuro); margin-bottom: 0.4rem; transition: color 0.3s; }
+    .ex-calorias { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--verde-vivo); margin-bottom: 0.25rem; transition: color 0.3s; }
+    .ex-freq { font-size: 0.78rem; color: var(--texto-claro); transition: color 0.3s; }
+
+    /* ── MOTIVAÇÃO ── */
+    .motivacao {
+      background: var(--laranja);
+      padding: 5rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .motivacao::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(255,255,255,0.1) 0%, transparent 70%);
+    }
+    .motivacao-inner { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+    .motivacao h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+    .motivacao p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+    }
+    .btn-branco {
+      display: inline-block;
+      background: #fff;
+      color: var(--laranja);
+      padding: 1rem 2.5rem;
+      border-radius: 8px;
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .btn-branco:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--verde-escuro);
+      padding: 3rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #fff;
+    }
+    .footer-logo span { color: var(--verde-vivo); }
+    footer p { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+    .footer-aviso {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+      max-width: 400px;
+      line-height: 1.6;
+      text-align: right;
+    }
+
+    /* ── ANIMAÇÕES ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVO ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 3rem; }
+      .hero-visual { display: none; }
+      .porque-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .alim-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .ex-grid { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+      .footer-aviso { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Emagreça<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#porque">Por quê</a></li>
+      <li><a href="#dicas">Dicas</a></li>
+      <li><a href="#alimentacao">Alimentação</a></li>
+      <li><a href="#exercicios">Exercícios</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="hero-badge">🌿 Saúde em primeiro lugar</span>
+      <h1>Transforme<br>seu corpo com<br><em>equilíbrio</em></h1>
+      <p>Emagrecer não é sobre sofrimento — é sobre escolhas conscientes, hábitos sustentáveis e respeito pelo seu corpo.</p>
+      <div class="hero-cta">
+        <a href="#dicas" class="btn-primary">Ver dicas práticas</a>
+        <a href="#alimentacao" class="btn-outline">Guia alimentar</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <h3>Resultados reais com hábitos simples</h3>
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="stat-num">21</span>
+            <span class="stat-label">dias para formar um hábito</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">500</span>
+            <span class="stat-label">kcal deficit diário ideal</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">8h</span>
+            <span class="stat-label">sono para queimar mais gordura</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">2L</span>
+            <span class="stat-label">de água por dia</span>
+          </div>
+        </div>
+        <div class="tip-list">
+          <div class="tip-item"><div class="tip-dot"></div>Sem dietas radicais</div>
+          <div class="tip-item"><div class="tip-dot"></div>Resultados progressivos e duradouros</div>
+          <div class="tip-item"><div class="tip-dot"></div>Saúde mental incluída</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÊ -->
+  <section class="porque" id="porque">
+    <div class="porque-inner">
+      <div class="reveal">
+        <p class="section-label">Motivação</p>
+        <h2 class="section-title">Por que <em>emagrecer</em> com saúde?</h2>
+        <p class="section-sub">Atingir o peso ideal vai muito além da estética. Os benefícios afetam cada aspecto da sua vida.</p>
+        <div class="beneficios">
+          <div class="beneficio">
+            <div class="ben-icon">❤️</div>
+            <div class="ben-text">
+              <h4>Saúde cardiovascular</h4>
+              <p>Reduz o risco de hipertensão, infarto e AVC em até 50% ao manter o peso adequado.</p>
+            </div>
+          </div>
+          <div class="beneficio">
+            <div class="ben-icon">⚡</div>
+            <div class="ben-text">
+              <h4>Mais energia e disposição</h4>
+              <p>Menos peso significa menos esforço nas atividades diárias e mais vitalidade ao longo do dia.</p>
+            </div>
+          </div>
+          <div class="beneficio">
+            <div class="ben-icon">🧠</div>
+            <div class="ben-text">
+              <h4>Saúde mental</h4>
+              <p>A atividade física e boa alimentação liberam serotonina, reduzindo ansiedade e depressão.</p>
+            </div>
+          </div>
+          <div class="beneficio">
+            <div class="ben-icon">😴</div>
+            <div class="ben-text">
+              <h4>Sono de qualidade</h4>
+              <p>Peso adequado reduz a apneia do sono e melhora a qualidade das noites de descanso.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="porque-visual reveal">
+        <div class="visual-card vc-1">
+          <div class="vc-num">72%</div>
+          <div class="vc-label">dos brasileiros têm sobrepeso</div>
+          <div class="vc-desc">Dados do IBGE 2023</div>
+        </div>
+        <div class="visual-card vc-2">
+          <div class="vc-num">3×</div>
+          <div class="vc-label">mais energia</div>
+          <div class="vc-desc">com peso saudável</div>
+        </div>
+        <div class="visual-card vc-3">
+          <div class="vc-num">↓40%</div>
+          <div class="vc-label">risco de diabetes</div>
+          <div class="vc-desc">perdendo 5-10% do peso</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DICAS -->
+  <section class="dicas" id="dicas">
+    <div class="dicas-inner">
+      <div class="dicas-header reveal">
+        <p class="section-label">Guia prático</p>
+        <h2 class="section-title">6 dicas <em>essenciais</em><br>para começar hoje</h2>
+        <p class="section-sub">Mudanças pequenas e consistentes geram resultados muito maiores do que dietas radicais e temporárias.</p>
+      </div>
+      <div class="cards-grid">
+        <div class="dica-card reveal">
+          <div class="dica-num">01</div>
+          <h3>💧 Hidrate-se sempre</h3>
+          <p>Beba no mínimo 2 litros de água por dia. A água acelera o metabolismo, reduz o apetite e elimina toxinas. Comece o dia com um copo em jejum.</p>
+        </div>
+        <div class="dica-card reveal">
+          <div class="dica-num">02</div>
+          <h3>🍽️ Coma de 3 em 3 horas</h3>
+          <p>Fracione as refeições em 5 a 6 vezes ao dia. Isso evita picos de insulina, controla a fome e mantém o metabolismo ativo o dia todo.</p>
+        </div>
+        <div class="dica-card reveal">
+          <div class="dica-num">03</div>
+          <h3>🚶 Mexa seu corpo</h3>
+          <p>Você não precisa de academia. Caminhada de 30 minutos por dia já faz diferença. O importante é a consistência, não a intensidade inicial.</p>
+        </div>
+        <div class="dica-card reveal">
+          <div class="dica-num">04</div>
+          <h3>😴 Durma bem</h3>
+          <p>Durante o sono o corpo produz hormônios que regulam o apetite. Dormir mal aumenta a fome em até 24% e prejudica a queima de gordura.</p>
+        </div>
+        <div class="dica-card reveal">
+          <div class="dica-num">05</div>
+          <h3>🧘 Reduza o estresse</h3>
+          <p>O cortisol (hormônio do estresse) favorece o acúmulo de gordura abdominal. Meditação, respiração e lazer são aliados poderosos.</p>
+        </div>
+        <div class="dica-card reveal">
+          <div class="dica-num">06</div>
+          <h3>📊 Acompanhe sua evolução</h3>
+          <p>Anote seus hábitos, tire fotos mensais e registre medidas. Visualizar o progresso é um dos maiores combustíveis da motivação.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALIMENTAÇÃO -->
+  <section class="alimentacao" id="alimentacao">
+    <div class="alim-inner">
+      <div class="reveal">
+        <p class="section-label" style="color: var(--lima);">Nutrição</p>
+        <h2 class="section-title">O prato <em>ideal</em><br>para emagrecer</h2>
+        <p class="section-sub">Uma alimentação equilibrada não exige sacrifício — exige conhecimento e planejamento.</p>
+        <div class="alim-groups">
+          <div class="alim-group">
+            <span class="alim-emoji">🥦</span>
+            <div class="alim-info">
+              <h4>50% — Vegetais e legumes</h4>
+              <p>Brócolis, abobrinha, cenoura, folhas verdes. Ricos em fibras e nutrientes, baixo em calorias.</p>
+            </div>
+          </div>
+          <div class="alim-group">
+            <span class="alim-emoji">🍗</span>
+            <div class="alim-info">
+              <h4>25% — Proteínas magras</h4>
+              <p>Frango, peixe, ovos, leguminosas. Saciam mais e preservam a massa muscular durante o emagrecimento.</p>
+            </div>
+          </div>
+          <div class="alim-group">
+            <span class="alim-emoji">🍚</span>
+            <div class="alim-info">
+              <h4>25% — Carboidratos complexos</h4>
+              <p>Arroz integral, batata-doce, aveia. Dão energia de forma gradual, sem picos de açúcar no sangue.</p>
+            </div>
+          </div>
+          <div class="alim-group">
+            <span class="alim-emoji">🥑</span>
+            <div class="alim-info">
+              <h4>Gorduras boas (com moderação)</h4>
+              <p>Azeite, abacate, castanhas. Essenciais para hormônios e absorção de vitaminas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="prato-visual reveal">
+        <div class="prato-title">🍽️ O prato do emagrecimento saudável</div>
+        <div class="prato-circle">
+          <div class="prato-center">🥗</div>
+        </div>
+        <div class="legenda">
+          <div class="leg-item">
+            <div class="leg-dot" style="background: var(--verde-vivo);"></div>
+            50% Vegetais e legumes
+          </div>
+          <div class="leg-item">
+            <div class="leg-dot" style="background: #f4a261;"></div>
+            25% Proteínas magras
+          </div>
+          <div class="leg-item">
+            <div class="leg-dot" style="background: var(--lima);"></div>
+            25% Carboidratos complexos
+          </div>
+        </div>
+        <div style="margin-top: 2rem; padding: 1.25rem; background: rgba(255,255,255,0.07); border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+          <p style="font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.7;">
+            ⚠️ Evite: processados, refrigerantes, frituras, açúcar refinado e álcool em excesso. Esses alimentos sabotam qualquer processo de emagrecimento.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXERCÍCIOS -->
+  <section class="exercicios" id="exercicios">
+    <div class="ex-inner">
+      <div class="ex-header reveal">
+        <p class="section-label">Movimento</p>
+        <h2 class="section-title">Exercícios que <em>funcionam</em></h2>
+        <p class="section-sub">Você não precisa fazer tudo de uma vez. Escolha o que mais gosta e seja consistente.</p>
+      </div>
+      <div class="ex-grid">
+        <div class="ex-card reveal">
+          <span class="ex-icon">🚶</span>
+          <div class="ex-nome">Caminhada</div>
+          <div class="ex-calorias">250 kcal</div>
+          <div class="ex-freq">30 min / dia</div>
+        </div>
+        <div class="ex-card reveal">
+          <span class="ex-icon">🏃</span>
+          <div class="ex-nome">Corrida</div>
+          <div class="ex-calorias">500 kcal</div>
+          <div class="ex-freq">30 min / dia</div>
+        </div>
+        <div class="ex-card reveal">
+          <span class="ex-icon">🚴</span>
+          <div class="ex-nome">Ciclismo</div>
+          <div class="ex-calorias">400 kcal</div>
+          <div class="ex-freq">45 min / dia</div>
+        </div>
+        <div class="ex-card reveal">
+          <span class="ex-icon">🏊</span>
+          <div class="ex-nome">Natação</div>
+          <div class="ex-calorias">450 kcal</div>
+          <div class="ex-freq">45 min / dia</div>
+        </div>
+        <div class="ex-card reveal">
+          <span class="ex-icon">🏋️</span>
+          <div class="ex-nome">Musculação</div>
+          <div class="ex-calorias">350 kcal</div>
+          <div class="ex-freq">3–4× semana</div>
+        </div>
+        <div class="ex-card reveal">
+          <span class="ex-icon">🧘</span>
+          <div class="ex-nome">Yoga</div>
+          <div class="ex-calorias">180 kcal</div>
+          <div class="ex-freq">30 min / dia</div>
+        </div>
+        <div class="ex-card reveal">
+          <span class="ex-icon">💃</span>
+          <div class="ex-nome">Dança</div>
+          <div class="ex-calorias">380 kcal</div>
+          <div class="ex-freq">45 min / dia</div>
+        </div>
+        <div class="ex-card reveal">
+          <span class="ex-icon">⚡</span>
+          <div class="ex-nome">HIIT</div>
+          <div class="ex-calorias">600 kcal</div>
+          <div class="ex-freq">20 min / dia</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTIVAÇÃO / CTA -->
+  <section class="motivacao">
+    <div class="motivacao-inner">
+      <h2>O melhor momento para começar foi ontem. O segundo melhor é agora.</h2>
+      <p>Cada passo conta. Cada escolha importa. Você não precisa ser perfeito — precisa ser consistente. Comece hoje com uma pequena mudança.</p>
+      <a href="#dicas" class="btn-branco">Começar agora 🌿</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Emagreça<span>.</span></div>
+    <p>© 2025 — Feito com 💚 para sua saúde</p>
+    <p class="footer-aviso">Este site tem fins informativos e educacionais. Consulte sempre um médico ou nutricionista antes de iniciar qualquer dieta ou programa de exercícios.</p>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
